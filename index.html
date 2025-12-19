@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrium | Aerospace Solutions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Enhanced Reveal Animation */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered Delay Classes */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: transparent;
+        }
+
+        .phone-frame {
+            width: 300px;
+            height: 620px;
+            border: 14px solid #1a1a1a;
+            border-radius: 50px;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+            box-shadow: 0 100px 150px -50px rgba(0,0,0,0.8);
+            transform: rotate(-5deg);
+            transition: transform 0.7s ease;
+        }
+
+        .phone-frame:hover {
+            transform: rotate(0deg);
+        }
+
+        .phone-notch {
+            width: 140px;
+            height: 30px;
+            background: #1a1a1a;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 10;
+        }
+
+        .perspective-2000 { perspective: 2000px; }
+
+        /* Custom Hover Underline Effect */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 50%;
+            background-color: currentColor;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-10px);
+        }
+
+        /* Smooth page entrance */
+        .page-loaded {
+            opacity: 0;
+            animation: fadeInPage 1s forwards;
+        }
+
+        @keyframes fadeInPage {
+            to { opacity: 1; }
+        }
+
+        .dark { background-color: #050505; color: #f3f4f6; }
+        .light { background-color: #ffffff; color: #111827; }
+        
+        .dark .glass-card { background: rgba(255, 255, 255, 0.03); }
+        .light .glass-card { background: rgba(0, 0, 0, 0.02); border-color: rgba(0, 0, 0, 0.05); }
+    </style>
+</head>
+<body class="dark page-loaded">
+
+    <!-- Stars for Dark Mode -->
+    <div id="starField" class="stars opacity-30"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-700 py-8">
+        <div class="container mx-auto px-8 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer group">
+                <div class="p-2 bg-blue-600 rounded-lg">
+                    <i data-lucide="rocket" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="text-2xl font-black tracking-tighter uppercase italic">Astrium</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-12 text-[10px] font-bold uppercase tracking-[0.2em]">
+                <a href="#solutions" class="nav-link opacity-60 hover:opacity-100 hover:text-white transition-all">Solutions</a>
+                <a href="#research" class="nav-link opacity-60 hover:opacity-100 hover:text-white transition-all">Research</a>
+                <a href="#community" class="nav-link opacity-60 hover:opacity-100 hover:text-white transition-all">Community</a>
+                <div class="h-4 w-[1px] bg-gray-500/20 mx-2"></div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-500/10 transition-all">
+                    <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
+                </button>
+                <button class="flex items-center space-x-2 px-6 py-3 bg-blue-600 text-white rounded-sm hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/20">
+                    <i data-lucide="user" class="w-3 h-3"></i>
+                    <span>Sign In</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-32 pb-40 overflow-hidden">
+        <div class="container mx-auto px-10 grid lg:grid-cols-2 gap-20 items-center">
+            
+            <div class="z-10 text-center lg:text-left reveal-item">
+                <div class="inline-flex items-center space-x-4 text-blue-500 text-[11px] font-black uppercase tracking-[0.5em] mb-10">
+                    <div class="w-16 h-[2px] bg-current"></div>
+                    <span>Frontier Systems</span>
+                </div>
+                <h1 class="text-6xl md:text-[8rem] font-black mb-12 tracking-tighter uppercase leading-[0.8]">
+                    Beyond <br> 
+                    <span class="text-blue-600">Limits.</span>
+                </h1>
+                <p class="max-w-lg mx-auto lg:mx-0 text-xl mb-14 font-medium opacity-60 leading-relaxed">
+                    The unified platform for aerospace engineering, deep-tech research, and mission-critical startup incubation.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start">
+                    <button class="w-full sm:w-auto px-12 py-5 bg-blue-600 text-white font-bold uppercase tracking-[0.2em] hover:bg-blue-700 transition-all shadow-2xl shadow-blue-600/30 text-xs">
+                        Enter Platform
+                    </button>
+                    <button class="w-full sm:w-auto px-12 py-5 border border-gray-500/20 font-bold uppercase tracking-[0.2em] hover:bg-blue-600 hover:text-white transition-all text-xs">
+                        Explore Research
+                    </button>
+                </div>
+            </div>
+
+            <!-- Phone Frame -->
+            <div class="hidden lg:flex justify-center items-center relative perspective-2000 reveal-item delay-200">
+                <div class="absolute w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[120px] -z-10 animate-pulse"></div>
+                <div class="phone-frame">
+                    <div class="phone-notch"></div>
+                    <div class="p-6 pt-14 text-white bg-[#050505] h-full overflow-hidden flex flex-col font-sans">
+                        <div class="flex items-center justify-between mb-10">
+                            <i data-lucide="rocket" class="w-6 h-6 text-blue-500"></i>
+                            <div class="w-8 h-8 rounded-full bg-white/10"></div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="h-40 bg-white/5 border border-white/10 rounded-2xl p-5">
+                                <div class="h-3 w-1/3 bg-blue-500 mb-4 rounded"></div>
+                                <div class="space-y-2">
+                                    <div class="h-2 w-full bg-white/10 rounded"></div>
+                                    <div class="h-2 w-full bg-white/10 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="h-56 bg-white/5 border border-white/10 rounded-2xl p-5">
+                                <div class="flex justify-between mb-6">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-500/20"></div>
+                                    <div class="w-20 h-6 bg-white/10 rounded-full"></div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="h-3 w-full bg-white/20 rounded"></div>
+                                    <div class="h-3 w-full bg-white/20 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clean Solutions Section -->
+    <section id="solutions" class="py-32 bg-transparent">
+        <div class="container mx-auto px-10">
+            <div class="max-w-4xl mx-auto text-center mb-24 reveal-item">
+                <h2 class="text-blue-600 font-black uppercase tracking-[0.4em] text-[10px] mb-4">Core Solutions</h2>
+                <h3 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-8 leading-none">High Velocity Infrastructure</h3>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-12 rounded-[2rem] reveal-item delay-100">
+                    <div class="w-16 h-16 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-600 mb-8">
+                        <i data-lucide="cpu" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold uppercase mb-4 tracking-tight">Quantum Sim</h4>
+                    <p class="opacity-50 text-sm leading-relaxed mb-8">High-fidelity propulsion simulation using cloud-scaled quantum kernels.</p>
+                    <a href="#" class="text-blue-600 text-[10px] font-bold uppercase tracking-widest hover:pl-2 transition-all">Learn More →</a>
+                </div>
+                
+                <div class="glass-card p-12 rounded-[2rem] reveal-item delay-200">
+                    <div class="w-16 h-16 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-600 mb-8">
+                        <i data-lucide="layers" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold uppercase mb-4 tracking-tight">Supply Stack</h4>
+                    <p class="opacity-50 text-sm leading-relaxed mb-8">End-to-end component traceability for aerospace manufacturing chains.</p>
+                    <a href="#" class="text-blue-600 text-[10px] font-bold uppercase tracking-widest hover:pl-2 transition-all">Learn More →</a>
+                </div>
+                
+                <div class="glass-card p-12 rounded-[2rem] reveal-item delay-300">
+                    <div class="w-16 h-16 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-600 mb-8">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold uppercase mb-4 tracking-tight">Rapid Launch</h4>
+                    <p class="opacity-50 text-sm leading-relaxed mb-8">Accelerated compliance documentation for orbital insertion missions.</p>
+                    <a href="#" class="text-blue-600 text-[10px] font-bold uppercase tracking-widest hover:pl-2 transition-all">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Separate Research Section with Unique Identity -->
+    <section id="research" class="py-40 bg-blue-600 text-white">
+        <div class="container mx-auto px-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal-item">
+                    <span class="text-[10px] font-black uppercase tracking-[0.5em] opacity-60">Astrium DeepTech</span>
+                    <h2 class="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-[0.85] mt-6 mb-10">
+                        The Open <br> Intelligence <br> Layer.
+                    </h2>
+                    <p class="text-lg opacity-80 leading-relaxed mb-12 max-w-lg">
+                        We're decentralizing access to aerospace IP. Our research labs work with independent engineers to build open-source propulsion benchmarks and orbital safety protocols.
+                    </p>
+                    <button class="px-10 py-5 bg-white text-blue-600 font-black uppercase tracking-widest text-xs hover:bg-black hover:text-white transition-all">
+                        View Whitepapers
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 reveal-item delay-300">
+                    <div class="bg-black/10 aspect-square rounded-3xl p-8 flex flex-col justify-end">
+                        <span class="text-4xl font-black mb-2">98%</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest opacity-60">Accuracy Rate</span>
+                    </div>
+                    <div class="bg-black/10 aspect-square rounded-3xl p-8 flex flex-col justify-end mt-12">
+                        <span class="text-4xl font-black mb-2">12k</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest opacity-60">Active Papers</span>
+                    </div>
+                    <div class="bg-black/10 aspect-square rounded-3xl p-8 flex flex-col justify-end -mt-12">
+                        <span class="text-4xl font-black mb-2">4.0</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest opacity-60">Engine Ver.</span>
+                    </div>
+                    <div class="bg-black/10 aspect-square rounded-3xl p-8 flex flex-col justify-end">
+                        <span class="text-4xl font-black mb-2">Zero</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest opacity-60">Legacy Tech</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Reveal Section -->
+    <section id="community" class="py-40 border-t border-gray-500/10">
+        <div class="container mx-auto px-10 text-center">
+            <div class="reveal-item mb-20">
+                <i data-lucide="users" class="w-12 h-12 text-blue-600 mx-auto mb-8"></i>
+                <h2 class="text-5xl font-black uppercase tracking-tighter mb-6">Built by Pioneers</h2>
+                <p class="max-w-2xl mx-auto opacity-60 text-lg">Join the collective of 4,000+ specialized engineers building the next century of space travel.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-12 reveal-item delay-200">
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full bg-blue-600/5 flex items-center justify-center text-blue-600 mb-4">
+                        <i data-lucide="message-square" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-widest">Collab Labs</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full bg-blue-600/5 flex items-center justify-center text-blue-600 mb-4">
+                        <i data-lucide="git-branch" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-widest">Open Ops</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full bg-blue-600/5 flex items-center justify-center text-blue-600 mb-4">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-widest">Grants</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cinematic Footer -->
+    <footer class="py-32 border-t border-gray-500/10">
+        <div class="container mx-auto px-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-20 mb-20">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <i data-lucide="rocket" class="w-8 h-8 text-blue-600"></i>
+                        <span class="text-3xl font-black tracking-tighter uppercase italic">Astrium</span>
+                    </div>
+                    <p class="max-w-md text-lg opacity-60 leading-relaxed mb-10">
+                        The collective engine for the next century of aerospace. We provide the tools for engineers to build, validate, and launch.
+                    </p>
+                    <div class="flex space-x-6 opacity-40">
+                        <i data-lucide="twitter" class="w-5 h-5 hover:text-blue-500 cursor-pointer"></i>
+                        <i data-lucide="linkedin" class="w-5 h-5 hover:text-blue-500 cursor-pointer"></i>
+                        <i data-lucide="instagram" class="w-5 h-5 hover:text-blue-500 cursor-pointer"></i>
+                        <i data-lucide="github" class="w-5 h-5 hover:text-blue-500 cursor-pointer"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest mb-8 opacity-50">Platform</h4>
+                    <ul class="space-y-5 text-xs font-bold uppercase tracking-widest opacity-70">
+                        <li><a href="#" class="hover:text-blue-500">Solutions</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Research</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest mb-8 opacity-50">Support</h4>
+                    <ul class="space-y-5 text-xs font-bold uppercase tracking-widest opacity-70">
+                        <li><a href="#" class="hover:text-blue-500">Contact</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Legal</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-gray-500/10 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase font-bold tracking-widest opacity-30">
+                <span>© 2025 Astrium Aerospace Collective • Built for the stars</span>
+                <div class="flex space-x-12 mt-6 md:mt-0">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Star field generation
+        const starField = document.getElementById('starField');
+        const starsCount = 120;
+        let starShadows = '';
+        for (let i = 0; i < starsCount; i++) {
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            starShadows += `${x}vw ${y}vh #FFF${i < starsCount - 1 ? ',' : ''}`;
+        }
+        starField.style.boxShadow = starShadows;
+
+        // Theme Toggling
+        let isDarkMode = true;
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (isDarkMode) {
+                body.classList.remove('light');
+                body.classList.add('dark');
+                themeIcon.setAttribute('data-lucide', 'sun');
+                starField.style.opacity = '0.3';
+            } else {
+                body.classList.remove('dark');
+                body.classList.add('light');
+                themeIcon.setAttribute('data-lucide', 'moon');
+                starField.style.opacity = '0';
+            }
+            lucide.createIcons();
+        }
+
+        // Scroll Reveal Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black/80', 'backdrop-blur-md', 'py-4', 'border-b', 'border-gray-500/10');
+                nav.classList.remove('py-8');
+            } else {
+                nav.classList.remove('bg-black/80', 'backdrop-blur-md', 'py-4', 'border-b', 'border-gray-500/10');
+                nav.classList.add('py-8');
+            }
+        });
+    </script>
+</body>
+</html>
